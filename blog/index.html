@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog — HARUHIRO</title>
-<meta name="description" content="HARUHIROの開発記録、イベント参加、学んだことのブログ。">
+<meta name="description" content="HARUHIROのブログ。日々考えたこと、本の感想、開発記録やイベントのこと。">
 <script>(function(){try{document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,42 +13,60 @@
 <link rel="stylesheet" href="/blog/blog.css">
 </head>
 <body>
-<header class="site"><div class="wrap header-in">
-<a class="brand" href="/">HARUHIRO <small>PORTFOLIO</small></a>
-<nav class="main" aria-label="メインナビゲーション">
-<a href="/#works">WORKS</a><a href="/#about">ABOUT</a><a href="/blog/">BLOG</a><a href="/#contact">CONTACT</a>
-<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="ダークモード切り替え">◐</button>
-</nav></div></header>
+<header class="site" id="siteHeader">
+  <a class="brand" href="/">HARUHIRO <small>PORTFOLIO</small></a>
+  <div class="header-right">
+    <nav class="main" aria-label="メインナビゲーション">
+      <a href="/#works">WORKS</a>
+      <a href="/#about">ABOUT</a>
+      <a href="/blog/" class="current" aria-current="page">BLOG</a>
+      <a href="/#contact">CONTACT</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="ダークモードに切り替える" title="ダークモード切り替え">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+    </button>
+  </div>
+</header>
 
 <main class="wrap">
-<section class="hero">
-<p class="eyebrow">04 — BLOG</p>
-<h1>Blog<span style="color:var(--teal)">.</span></h1>
-<p class="lead">開発記録、イベント参加、学んだこと。作って公開する過程を、ここに残していきます。</p>
+<div class="sec-head"><span class="sec-index">03</span><h1 class="sec-title">Blog</h1><span class="sec-jp">日々のこと・考えたこと</span><span class="rule"></span><span class="count" id="count"></span></div>
+<p class="lead">日々考えたこと、本を読んだ感想、開発記録やイベントのこと。作って公開する過程も、ここに残していきます。</p>
 <div class="tags" id="tags" aria-label="タグで絞り込む"></div>
-</section>
 <div class="post-list" id="postList"><p class="status">読み込み中…</p></div>
+<button class="more" id="moreBtn" type="button" style="display:none"></button>
 </main>
 <footer><div class="wrap">© 2026 HARUHIRO — OKAYAMA, JAPAN</div></footer>
 <script src="/blog/blog.js"></script>
 <script>
 (function(){
 "use strict";
-var listEl=document.getElementById("postList"),tagsEl=document.getElementById("tags"),posts=[],active="すべて";
+var listEl=document.getElementById("postList"),tagsEl=document.getElementById("tags"),moreBtn=document.getElementById("moreBtn"),countEl=document.getElementById("count");
+var posts=[],active="すべて",shown=20;
+var ORDER=["すべて","雑談","読書","開発記録","イベント","お知らせ"];
+function filtered(){return posts.filter(function(p){return active==="すべて"||(p.tags||[]).indexOf(active)!==-1;});}
 function render(){
-  var shown=posts.filter(function(p){return active==="すべて"||(p.tags||[]).indexOf(active)!==-1;});
-  if(!shown.length){listEl.innerHTML='<p class="empty">このタグの記事はまだありません。</p>';return;}
-  listEl.innerHTML=shown.map(function(p){
-    return '<a class="post-row" href="/blog/'+encodeURIComponent(p.slug)+'/"><span class="post-date">'+Blog.fmtDate(p.date)+'</span><span><span class="post-title">'+Blog.esc(p.title)+'</span>'+(p.description?'<span class="post-desc" style="display:block">'+Blog.esc(p.description)+'</span>':"")+'</span><span class="post-tags">'+(p.tags||[]).map(function(t){return "#"+Blog.esc(t);}).join(" ")+'</span></a>';
-  }).join("");
+  var all=filtered(),view=all.slice(0,shown),html="",year="";
+  if(!view.length){listEl.innerHTML='<p class="empty">このタグの記事はまだありません。</p>';moreBtn.style.display="none";return;}
+  view.forEach(function(p){
+    var y=String(p.date).slice(0,4);
+    if(y!==year){year=y;html+='<div class="year">'+Blog.esc(y)+'</div>';}
+    html+='<a class="post-row" href="/blog/'+encodeURIComponent(p.slug)+'/"><span class="post-date">'+Blog.fmtDate(p.date)+'</span><span><span class="post-title">'+Blog.esc(p.title)+'</span>'+(p.description?'<span class="post-desc">'+Blog.esc(p.description)+'</span>':"")+'</span><span class="post-tags">'+(p.tags||[]).map(function(t){return "#"+Blog.esc(t);}).join(" ")+'</span></a>';
+  });
+  listEl.innerHTML=html;
+  if(all.length>shown){moreBtn.style.display="block";moreBtn.textContent="もっと見る（残り"+(all.length-shown)+"件）";}
+  else{moreBtn.style.display="none";}
 }
 function renderTags(){
-  var all=["すべて"];posts.forEach(function(p){(p.tags||[]).forEach(function(t){if(all.indexOf(t)===-1)all.push(t);});});
+  var extra=[];posts.forEach(function(p){(p.tags||[]).forEach(function(t){if(ORDER.indexOf(t)===-1&&extra.indexOf(t)===-1)extra.push(t);});});
+  var all=ORDER.concat(extra);
   tagsEl.innerHTML=all.map(function(t){return '<button class="tag-btn" type="button" data-tag="'+Blog.esc(t)+'" aria-pressed="'+String(t===active)+'">'+Blog.esc(t)+'</button>';}).join("");
-  tagsEl.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){active=b.getAttribute("data-tag");renderTags();render();});});
+  tagsEl.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){active=b.getAttribute("data-tag");shown=20;renderTags();render();});});
 }
+moreBtn.addEventListener("click",function(){shown+=20;render();});
 fetch("/posts/index.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(data){
   posts=(data.posts||data).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));});
+  countEl.textContent=posts.length+(posts.length===1?" POST":" POSTS");
   renderTags();render();
 }).catch(function(){listEl.innerHTML='<p class="empty">記事一覧を読み込めませんでした。時間をおいて再度お試しください。</p>';});
 })();

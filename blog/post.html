@@ -13,12 +13,21 @@
 <link rel="stylesheet" href="/blog/blog.css">
 </head>
 <body>
-<header class="site"><div class="wrap header-in">
-<a class="brand" href="/">HARUHIRO <small>PORTFOLIO</small></a>
-<nav class="main" aria-label="メインナビゲーション">
-<a href="/#works">WORKS</a><a href="/#about">ABOUT</a><a href="/blog/">BLOG</a><a href="/#contact">CONTACT</a>
-<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="ダークモード切り替え">◐</button>
-</nav></div></header>
+<header class="site" id="siteHeader">
+  <a class="brand" href="/">HARUHIRO <small>PORTFOLIO</small></a>
+  <div class="header-right">
+    <nav class="main" aria-label="メインナビゲーション">
+      <a href="/#works">WORKS</a>
+      <a href="/#about">ABOUT</a>
+      <a href="/blog/" class="current" aria-current="page">BLOG</a>
+      <a href="/#contact">CONTACT</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="ダークモードに切り替える" title="ダークモード切り替え">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+    </button>
+  </div>
+</header>
 
 <main>
 <article class="post" id="article"><p class="status">読み込み中…</p></article>
