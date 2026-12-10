@@ -6,11 +6,11 @@
     },
     {
       "source": "/blog/:slug",
-      "destination": "/blog/post.html?slug=:slug"
+      "destination": "/api/post?slug=:slug"
     },
     {
       "source": "/blog/:slug/",
-      "destination": "/blog/post.html?slug=:slug"
+      "destination": "/api/post?slug=:slug"
     }
   ]
 }
