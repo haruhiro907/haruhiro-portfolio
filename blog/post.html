@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — HARUHIRO</title>
+<meta name="description" content="HARUHIROのブログ記事。">
+<script>(function(){try{document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<header class="site"><div class="wrap header-in">
+<a class="brand" href="/">HARUHIRO <small>PORTFOLIO</small></a>
+<nav class="main" aria-label="メインナビゲーション">
+<a href="/#works">WORKS</a><a href="/blog/">BLOG</a><a href="/#about">ABOUT</a><a href="/#contact">CONTACT</a>
+<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="ダークモード切り替え">◐</button>
+</nav></div></header>
+
+<main>
+<article class="post" id="article"><p class="status">読み込み中…</p></article>
+</main>
+<footer><div class="wrap">© 2026 HARUHIRO — OKAYAMA, JAPAN</div></footer>
+<script src="/blog/blog.js"></script>
+<script>
+(function(){
+"use strict";
+var el=document.getElementById("article");
+var slug=new URLSearchParams(location.search).get("slug");
+if(!slug){var parts=location.pathname.split("/").filter(Boolean);slug=parts[parts.length-1];if(slug==="blog"||slug==="post.html")slug=null;}
+if(!slug||!/^[a-z0-9][a-z0-9-]*$/i.test(slug)){el.innerHTML='<h1>記事が見つかりません</h1><p>URLを確認してください。</p><a class="back" href="/blog/">← ブログ一覧へ</a>';return;}
+Promise.all([
+  fetch("/posts/index.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}),
+  fetch("/posts/"+encodeURIComponent(slug)+".md",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+]).then(function(res){
+  var posts=res[0].posts||res[0],meta=null;
+  posts.forEach(function(p){if(p.slug===slug)meta=p;});
+  if(!meta)throw new Error("not listed");
+  document.title=meta.title+" — HARUHIRO Blog";
+  var desc=document.querySelector('meta[name="description"]');if(desc&&meta.description)desc.setAttribute("content",meta.description);
+  el.innerHTML='<p class="post-meta">'+Blog.fmtDate(meta.date)+'　'+(meta.tags||[]).map(function(t){return "#"+Blog.esc(t);}).join(" ")+'</p><h1>'+Blog.esc(meta.title)+'</h1><div class="post-body">'+Blog.renderMarkdown(Blog.stripFrontmatter(res[1]))+'</div><a class="back" href="/blog/">← ブログ一覧へ</a>';
+}).catch(function(){el.innerHTML='<h1>記事を読み込めませんでした</h1><p>記事が存在しないか、一時的に読み込めない状態です。</p><a class="back" href="/blog/">← ブログ一覧へ</a>';});
+})();
+</script>
+</body>
+</html>

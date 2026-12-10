@@ -570,6 +570,17 @@
       padding-right:18px;
     }
   }
+
+  /* ---------- blog (latest posts) ---------- */
+  .blog-list{border-top:2px solid var(--line-strong)}
+  .blog-row{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:baseline;padding:24px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+  .blog-row:hover .blog-ttl{color:var(--teal)}
+  .blog-date{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft)}
+  .blog-ttl{font-size:clamp(20px,3.2vw,28px);font-weight:900;line-height:1.35}
+  .blog-desc{display:block;color:var(--ink-soft);margin-top:4px;font-size:15px}
+  .blog-tags{font-family:var(--font-mono);font-size:12px;color:var(--teal);white-space:nowrap}
+  .blog-more{margin-top:22px}
+  @media(max-width:640px){.blog-row{grid-template-columns:1fr;gap:4px}.blog-tags{white-space:normal}}
 </style>
 </head>
 <body>
@@ -582,6 +593,7 @@
   <div class="header-right">
     <nav class="main" aria-label="メインナビゲーション">
       <a href="#works">WORKS</a>
+      <a href="/blog/">BLOG</a>
       <a href="#about">ABOUT</a>
       <a href="#archive">ARCHIVE</a>
       <a href="#contact">CONTACT</a>
@@ -879,6 +891,20 @@
         <a class="chip-link" href="https://github.com/haruhiro907" target="_blank" rel="noopener">and more on GitHub <span class="arr">↗</span></a>
       </div>
     </div>
+  </section>
+
+  <!-- ================= BLOG ================= -->
+  <section class="block wrap" id="blog" aria-labelledby="blog-h">
+    <div class="sec-head rv">
+      <span class="sec-index">04</span>
+      <h2 class="sec-title" id="blog-h">Blog</h2>
+      <span class="sec-title-jp">開発記録・学んだこと</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="blog-list" id="blogList">
+      <p style="color:var(--ink-soft)">記事を読み込み中…</p>
+    </div>
+    <p class="blog-more"><a class="chip-link" href="/blog/">ブログ一覧を見る <span class="arr">→</span></a></p>
   </section>
 
 </main>
@@ -1303,6 +1329,25 @@
   })();
 
   window.addEventListener("resize", measure, {passive:true});
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var el=document.getElementById("blogList");
+  if(!el)return;
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  fetch("/posts/index.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(data){
+    var posts=(data.posts||data).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,3);
+    if(!posts.length){el.innerHTML='<p style="color:var(--ink-soft)">記事はまだありません。</p>';return;}
+    el.innerHTML=posts.map(function(p){
+      var d=String(p.date).split("-").join(".");
+      return '<a class="blog-row" href="/blog/'+encodeURIComponent(p.slug)+'/"><span class="blog-date">'+esc(d)+'</span><span><span class="blog-ttl">'+esc(p.title)+'</span>'+(p.description?'<span class="blog-desc">'+esc(p.description)+'</span>':"")+'</span><span class="blog-tags">'+(p.tags||[]).map(function(t){return "#"+esc(t);}).join(" ")+'</span></a>';
+    }).join("");
+  }).catch(function(){
+    el.innerHTML='<p style="color:var(--ink-soft)"><a href="/blog/">ブログ一覧はこちら →</a></p>';
+  });
 })();
 </script>
 </body>

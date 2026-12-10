@@ -1,7 +1,19 @@
 # HARUHIRO Portfolio
 
-HARUHIRO のポートフォリオサイト（静的1ファイル構成）。
+HARUHIRO のポートフォリオサイト（静的サイト）。
 
 - 公開先: https://haruhiroportfolio.vercel.app/
 - このリポジトリの `main` ブランチに push すると、Vercel に自動でデプロイされます
-- サイト本体は `shi-jing-potohuorio-museshi-zuo.html`（Muse が書き出す1ファイル版）で、`vercel.json` の rewrite で `/` に割り当てています
+- トップページ本体は `shi-jing-potohuorio-museshi-zuo.html` で、`vercel.json` の rewrite で `/` に割り当てています
+- ブログ一覧は `blog/index.html`、記事ページは `blog/post.html`（`/blog/<slug>/` で表示）
+
+## ブログの投稿方法（Markdown方式）
+
+1. `posts/_template.md` をコピーして、`posts/<slug>.md` を作る
+   - `<slug>` は英小文字・数字・ハイフン（例: `posts/quiet-camera-v2.md`）
+   - 先頭の frontmatter（title / date / tags / description）を書き換える
+   - 本文は Markdown（見出し・箇条書き・コードブロック・引用・リンク・画像に対応）
+2. `posts/index.json` の `posts` 配列に、同じ slug・title・date・tags・description を1件追加する
+3. commit して `main` に push する → Vercel が自動デプロイし、`/blog/` とトップページの Blog セクションに反映される
+
+画像を使う場合は、リポジトリ内の任意のフォルダに画像を置き、本文に `![説明](/path/to/image.png)` と書いてください。
