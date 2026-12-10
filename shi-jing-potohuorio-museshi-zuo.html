@@ -535,15 +535,15 @@
   /* Content is never hidden: the entrance is a transform-only pop
      (rise + grow with a springy overshoot), so every block stays
      fully readable even before it plays. */
-  html.js .rv{transform:translateY(46px) scale(.9)}
-  html.js .p-visual.rv{transform:translateY(46px) scale(.9) rotate(-1.4deg)}
+  html.js .rv{transform:translateY(12px)}
+  html.js .p-visual.rv{transform:translateY(12px)}
   html.js .rv.in{
     transform:none;
-    transition:transform .78s cubic-bezier(.34,1.45,.55,1);
+    transition:transform .45s ease-out;
   }
-  html.js .rv-d1.in{transition-delay:.09s}
-  html.js .rv-d2.in{transition-delay:.18s}
-  html.js .rv-d3.in{transition-delay:.27s}
+  html.js .rv-d1.in{transition-delay:.05s}
+  html.js .rv-d2.in{transition-delay:.1s}
+  html.js .rv-d3.in{transition-delay:.15s}
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -593,9 +593,9 @@
   <div class="header-right">
     <nav class="main" aria-label="メインナビゲーション">
       <a href="#works">WORKS</a>
-      <a href="/blog/">BLOG</a>
       <a href="#about">ABOUT</a>
       <a href="#archive">ARCHIVE</a>
+      <a href="/blog/">BLOG</a>
       <a href="#contact">CONTACT</a>
     </nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="ダークモードに切り替える" title="ダークモード切り替え">
@@ -759,18 +759,18 @@
       <div class="rv rv-d1">
         <p class="p-no">PROJECT — 04 / WEB APP — 技育展</p>
         <h3 class="p-title">ONE MISS Board</h3>
-        <p class="p-title-jp">9路盤囲碁を、ブラウザで。</p>
-        <p class="p-desc">9路盤の囲碁を題材にした Web アプリ。通常の19路盤より小さな盤面だからこそ、一手の重みが際立つ。その<strong>「一手で決まる」緊張感</strong>をブラウザでそのまま遊べる形にし、技育展で発表した。現在も公開中で、そのまま対局を始められる。</p>
+        <p class="p-title-jp">「この一手が悔やまれる」を、共有して振り返る。</p>
+        <p class="p-desc">9路盤の対局を記録・共有し、<strong>悔やまれる局面</strong>を振り返る Web アプリ。SGF棋譜の読み込みと盤面タップでの棋譜作成、1手ずつの再生に対応し、投稿・コメント・リアクション・共有リンクで検討や質問ができる。技育展で発表した。</p>
         <dl class="fact-table">
-          <div><dt>FORMAT</dt><dd>9路盤囲碁（9×9）</dd></div>
+          <div><dt>FORMAT</dt><dd>9路盤 棋譜共有（9×9）</dd></div>
           <div><dt>EVENT</dt><dd>技育展で発表</dd></div>
           <div><dt>STATUS</dt><dd>公開中</dd></div>
         </dl>
         <div class="tags">
-          <span class="tag">Web App</span><span class="tag">Go / 囲碁</span><span class="tag">9×9 Board</span>
+          <span class="tag">JavaScript</span><span class="tag">Firebase</span><span class="tag">Go / 囲碁</span>
         </div>
         <div class="p-links">
-          <a class="p-link" href="https://igo-9roban-onemiss.netlify.app/" target="_blank" rel="noopener">遊んでみる <span class="arr">↗</span></a>
+          <a class="p-link" href="https://igo-9roban-onemiss.netlify.app/" target="_blank" rel="noopener">開いてみる <span class="arr">↗</span></a>
         </div>
       </div>
     </article>
@@ -816,7 +816,7 @@
         </div>
         <div class="like rv rv-d2">
           <p class="l-name">囲碁 <span class="en">GO</span></p>
-          <p class="l-note">好きすぎて、9路盤の対局アプリまで作りました笑　上の ONE MISS Board です！</p>
+          <p class="l-note">好きすぎて、9路盤の棋譜共有アプリまで作りました笑　上の ONE MISS Board です！</p>
         </div>
         <div class="like rv">
           <p class="l-name">ILLIT と K-POP <span class="en">MUSIC</span></p>
@@ -880,9 +880,9 @@
           </tr>
           <tr>
             <td class="a-name">ONE MISS Board<span class="jp">9路盤囲碁</span></td>
-            <td>技育展で発表。ブラウザで遊べる9路盤囲碁</td>
-            <td class="a-tech">Web App</td>
-            <td class="a-link"><a href="https://igo-9roban-onemiss.netlify.app/" target="_blank" rel="noopener">Play ↗</a></td>
+            <td>技育展で発表。9路盤の棋譜共有・振り返りアプリ</td>
+            <td class="a-tech">JavaScript / Firebase</td>
+            <td class="a-link"><a href="https://igo-9roban-onemiss.netlify.app/" target="_blank" rel="noopener">Open ↗</a></td>
           </tr>
         </tbody>
       </table>
