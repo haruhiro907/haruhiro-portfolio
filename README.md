@@ -13,7 +13,9 @@ HARUHIRO のポートフォリオサイト（静的サイト）。
    - `<slug>` は英小文字・数字・ハイフン（例: `posts/quiet-camera-v2.md`）
    - 先頭の frontmatter（title / date / tags / description）を書き換える
    - 本文は Markdown（見出し・箇条書き・コードブロック・引用・リンク・画像に対応）
-2. `posts/index.json` の `posts` 配列に、同じ slug・title・date・tags・description を1件追加する
-3. commit して `main` に push する → Vercel が自動デプロイし、`/blog/` とトップページの Blog セクションに反映される
+2. commit して `main` に push する → Vercel が自動デプロイし、`/blog/` とトップページの Blog セクションに反映される
+   - `posts/index.json` は GitHub Actions（`.github/workflows/blog-index.yml`）が frontmatter から自動生成するので、手で編集しない
+   - frontmatter の書き忘れ・日付ミス・slug の形式ミスがあると Actions が失敗して気づける
 
 画像を使う場合は、リポジトリ内の任意のフォルダに画像を置き、本文に `![説明](/path/to/image.png)` と書いてください。
+
