@@ -1,6 +1,15 @@
 {
   "posts": [
     {
+      "slug": "sekai-ichiryu-engineer-ch1",
+      "title": "『世界一流エンジニアの思考法』第一章を読んで",
+      "date": "2026-12-11",
+      "tags": [
+        "読書"
+      ],
+      "description": "TechGuildでおすすめされて図書館で借りた本。手を動かす前に仮説を考えることなど、第一章の学びと感想。"
+    },
+    {
       "slug": "hello-blog",
       "title": "ブログをはじめました",
       "date": "2026-12-10",
