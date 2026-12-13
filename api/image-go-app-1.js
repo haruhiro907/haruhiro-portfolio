@@ -4829,7 +4829,6 @@ const IMAGES = {
     "KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC"+
     "iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig"+
     "AooooAKKKKACiiigAooooAKKKKAP/9k=",
-    "UUAf/9k=",
 };
 module.exports = function handler(req,res){
   const name = (req.query && req.query.name) || '';
