@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haruhiroportfolio.vercel.app/sitemap.xml

@@ -11,6 +11,14 @@
     {
       "source": "/blog/:slug/",
       "destination": "/api/post?slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/api/feed"
     }
   ]
 }
