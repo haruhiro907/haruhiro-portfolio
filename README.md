@@ -19,3 +19,9 @@ HARUHIRO のポートフォリオサイト（静的サイト）。
 
 画像を使う場合は、リポジトリ内の任意のフォルダに画像を置き、本文に `![説明](/path/to/image.png)` と書いてください。
 
+
+## アクセス解析・SEO
+
+- Google Analytics 4（測定ID `G-8KXBLV3ZW4`）と Vercel Web Analytics を全ページに設置
+- `sitemap.xml` / `feed.xml` は `api/sitemap.js` / `api/feed.js` が `posts/index.json` から動的生成（新記事で自動更新）
+- `robots.txt` で sitemap の場所を通知
