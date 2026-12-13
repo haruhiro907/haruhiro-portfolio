@@ -22,7 +22,7 @@ module.exports = function handler(req,res){
 <script>(function(){try{document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css"></head><body>
+<link rel="stylesheet" href="/blog/blog.css"><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script></head><body>
 <header class="site" id="siteHeader"><a class="brand" href="/">HARUHIRO <small>PORTFOLIO</small></a><div class="header-right">
 <nav class="main" aria-label="メインナビゲーション"><a href="/#works">WORKS</a><a href="/#about">ABOUT</a><a href="/blog/" class="current" aria-current="page">BLOG</a><a href="/#contact">CONTACT</a></nav>
 <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="ダークモードに切り替える"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a8.5 8.5 0 1 0 10.8 10.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg></button></div></header>
