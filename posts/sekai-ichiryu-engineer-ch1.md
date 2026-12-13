@@ -7,7 +7,7 @@ description: TechGuildでおすすめされて図書館で借りた本。手を�
 
 この前のTechGuildでおすすめされたので、図書館で借りて読んでいます。まずは第一章を読んだので、学びと感想を残しておきます。
 
-![『世界一流エンジニアの思考法』](/api/image-sekai-ichiryu)
+![『世界一流エンジニアの思考法』](/assets/blog/sekai-ichiryu-engineer.jpg)
 
 ## 学び
 
