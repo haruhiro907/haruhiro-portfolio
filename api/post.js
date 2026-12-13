@@ -11,7 +11,7 @@ module.exports = function handler(req,res){
   res.setHeader("Content-Type","text/html; charset=utf-8");
   res.setHeader("Cache-Control","public, max-age=0, s-maxage=300");
   res.status(meta?200:404).send(`<!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ja"><head><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-8KXBLV3ZW4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8KXBLV3ZW4');</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="HARUHIRO">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
