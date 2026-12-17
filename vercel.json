@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/assets/og-blog-card.png",
+      "destination": "/assets/og-blog.png"
+    },
+    {
       "source": "/",
       "destination": "/shi-jing-potohuorio-museshi-zuo.html"
     },

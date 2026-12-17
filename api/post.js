@@ -15,10 +15,10 @@ module.exports = function handler(req,res){
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="HARUHIRO">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${BASE}/assets/og-blog.png?v=2">
+<meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${BASE}/assets/og-blog-card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}/assets/og-blog.png?v=2">
+<meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}/assets/og-blog-card.png">
 <script>(function(){try{document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
