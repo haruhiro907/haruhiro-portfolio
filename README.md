@@ -5,7 +5,7 @@ HARUHIRO のポートフォリオサイト（静的サイト）。
 - 公開先: https://haruhiroportfolio.vercel.app/
 - このリポジトリの `main` ブランチに push すると、Vercel に自動でデプロイされます
 - トップページ本体は `shi-jing-potohuorio-museshi-zuo.html` で、`vercel.json` の rewrite で `/` に割り当てています
-- ブログ一覧は `blog/index.html`、記事ページは `blog/post.html`（`/blog/<slug>/` で表示）
+- ブログ一覧は `blog/index.html`、記事ページは `blog/post.html`（`/blog/<slug>/` で表示）。旧形式の `/blog/post.html?slug=<slug>` も、X等のクローラー向けメタデータを返すAPIへ rewrite します
 
 ## ブログの投稿方法（Markdown方式）
 

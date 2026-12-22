@@ -9,6 +9,10 @@
       "destination": "/shi-jing-potohuorio-museshi-zuo.html"
     },
     {
+      "source": "/blog/post.html",
+      "destination": "/api/post"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/api/post?slug=:slug"
     },
