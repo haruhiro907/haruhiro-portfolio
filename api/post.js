@@ -8,7 +8,7 @@ module.exports = function handler(req,res){
   const title = meta ? meta.title+" — HARUHIRO Blog" : "Blog — HARUHIRO";
   const desc = meta && meta.description ? meta.description : "HARUHIROのブログ記事。";
   const url = BASE+"/blog/"+encodeURIComponent(slug)+"/";
-  const image = meta && meta.image ? (/^https?:\/\//.test(meta.image) ? meta.image : BASE+(meta.image.charAt(0)==="/"?"":"/")+meta.image) : BASE+"/assets/og-blog-v2.png";
+  const image = meta && meta.image ? (/^https?:\/\//.test(meta.image) ? meta.image : BASE+(meta.image.charAt(0)==="/"?"":"/")+meta.image) : BASE+"/assets/og-blog-v3.png";
   res.setHeader("Content-Type","text/html; charset=utf-8");
   res.setHeader("Cache-Control","public, max-age=0, s-maxage=300");
   res.status(meta?200:404).send(`<!DOCTYPE html>
