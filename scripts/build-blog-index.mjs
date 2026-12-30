@@ -53,7 +53,9 @@ const posts = readdirSync(postsDir)
     if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
       throw new Error(`${file}: date「${fm.date}」は存在しない日付です`);
     }
-    return { slug, title: fm.title, date: fm.date, tags: fm.tags, description: fm.description };
+    const entry = { slug, title: fm.title, date: fm.date, tags: fm.tags, description: fm.description };
+    if (fm.image) entry.image = fm.image;
+    return entry;
   })
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
