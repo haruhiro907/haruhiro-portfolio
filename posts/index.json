@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "slug": "gci-7-memo",
+      "title": "GCI 2026 Winter 第7回メモ：特徴量エンジニアリング",
+      "date": "2026-12-31",
+      "tags": [
+        "イベント"
+      ],
+      "description": "GCI 2026 Winter第7回のメモ。欠損値、数値・カテゴリカル変数の変換、時系列データの特徴量エンジニアリングをまとめました。",
+      "image": "/assets/blog/gci-7-memo-card.png"
+    },
+    {
       "slug": "2026-review",
       "title": "2026年の振り返りと2027年の抱負だぜぇ",
       "date": "2026-12-30",
